@@ -1,0 +1,18 @@
+{
+    "name": "aecarlosae/ca2e-booking-addon",
+    "description": "Extends Easy Booking for WooCommerce with dedicated database records, and booking collision validation.",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Aecarlosae\\Ca2eBookingAddon\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Carlos Espinoza",
+            "email": "aecarlosae@gmail.com"
+        }
+    ],
+    "require": {}
+}

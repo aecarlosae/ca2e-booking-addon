@@ -1,0 +1,56 @@
+name: Build and Release Plugin Zip
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'v*.*'
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Get Tag Version
+        id: get_version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Create Clean Distribution Zip
+        run: |
+          PLUGIN_SLUG="custom-rental-booking-addon"
+          ZIP_NAME="${PLUGIN_SLUG}-${{ steps.get_version.outputs.VERSION }}.zip"
+          
+          # Create temporary folder for clean staging
+          mkdir -p staging/${PLUGIN_SLUG}
+          
+          # Copy files excluding git, dev configs, and workflow files
+          rsync -av --progress ./ staging/${PLUGIN_SLUG} \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.gitignore' \
+            --exclude 'staging' \
+            --exclude '*.zip'
+          
+          # Zip directory from staging root
+          cd staging
+          zip -r "../${ZIP_NAME}" "${PLUGIN_SLUG}"
+          cd ..
+          
+          echo "ZIP_PATH=${ZIP_NAME}" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.get_version.outputs.ZIP_NAME }}
+          name: "Release ${{ steps.get_version.outputs.VERSION }}"
+          body: "Automated release build for version ${{ steps.get_version.outputs.VERSION }}."
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,13 @@
+/wp-admin/
+/wp-includes/
+/wp-content/uploads/
+/vendor/
+/node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.env
+wp-config.php
+*.zip

@@ -1,0 +1,65 @@
+# Copyright (C) 2026 Carlos Espinoza
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Project-Id-Version: CA2E Booking Addon 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ca2e-booking-addon\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-17T17:07:41+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: ca2e-booking-addon\n"
+
+#. Plugin Name of the plugin
+#: ca2e-booking-addon.php
+msgid "CA2E Booking Addon"
+msgstr "CA2E Complemento de reserva"
+
+#. Plugin URI of the plugin
+#: ca2e-booking-addon.php
+msgid "https://github.com/aecarlosae/ca2e-booking-addon"
+msgstr "https://github.com/aecarlosae/ca2e-booking-addon"
+
+#. Description of the plugin
+#: ca2e-booking-addon.php
+msgid "Extends Easy Booking for WooCommerce with dedicated database records, and booking collision validation."
+msgstr "Extiende Easy Booking para WooCommerce con registros de base de datos dedicados y validación de colisiones de reservas."
+
+#. Author of the plugin
+#: ca2e-booking-addon.php
+msgid "Carlos Espinoza"
+msgstr "Carlos Espinoza"
+
+#. Author URI of the plugin
+#: ca2e-booking-addon.php
+msgid "https://aecarlosae.github.io"
+msgstr "https://aecarlosae.github.io"
+
+#. translators: %1$s: Product name, %2$s: Start date, %3$s: End date
+#: src/Ca2e_Booking_Addon.php:137
+#, php-format
+msgid "Booking failed: \"%1$s\" is no longer available for %2$s to %3$s."
+msgstr "La reserva falló: \"%1$s\" ya no está disponible del %2$s al %3$s."
+
+#. translators: %s: List of required plugin names
+#: src/Ca2e_Booking_Addon.php:172
+#: src/Ca2e_Booking_Addon.php:185
+#, php-format
+msgid "CA2E Rental Booking Addon: Requires the following plugin(s) to be active: %s."
+msgstr "CA2E Complemento de reserva: Requiere que el/los siguiente(s) plugin(s) estén activos: %s."
+
+#: src/Ca2e_Booking_Addon.php:234
+msgid "Book Now"
+msgstr "Reservar ahora"
+
+#: src/Ca2e_Booking_Addon.php:266
+msgid "Please select a valid start and end date for your rental."
+msgstr "Por favor, selecciona una fecha de inicio y fin válidas para tu alquiler."
+
+#: src/Ca2e_Booking_Addon.php:275
+msgid "Sorry, this vehicle is already booked for the selected dates. Please choose different dates."
+msgstr "Lo sentimos, este vehículo ya está reservado para las fechas seleccionadas. Por favor, elige fechas diferentes."
